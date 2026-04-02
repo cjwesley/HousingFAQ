@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Housing Reform: Honest Answers to Common Questions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #38b6ff;
+    --pink: #ff66c4;
+    --dark: #0d0d0d;
+    --dark2: #141414;
+    --dark3: #1c1c1c;
+    --mid: #2a2a2a;
+    --border: #2e2e2e;
+    --text: #e8e8e8;
+    --muted: #888;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--dark2);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(56,182,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 10%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,102,196,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  h1 span {
+    background: linear-gradient(135deg, var(--blue), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+    border: 1px solid;
+  }
+
+  .badge-blue { color: var(--blue); border-color: rgba(56,182,255,0.3); background: rgba(56,182,255,0.06); }
+  .badge-pink { color: var(--pink); border-color: rgba(255,102,196,0.3); background: rgba(255,102,196,0.06); }
+
+  /* STAT BAR */
+  .stat-bar {
+    background: var(--dark3);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 40px;
+  }
+
+  .stat-bar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 0 16px;
+    border-right: 1px solid var(--border);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-num.blue { color: var(--blue); }
+  .stat-num.pink { color: var(--pink); }
+  .stat-num.white { color: var(--white); }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 40px 80px;
+  }
+
+  /* CATEGORY */
+  .category {
+    margin-bottom: 56px;
+  }
+
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .category-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--muted);
+    min-width: 28px;
+  }
+
+  .category-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  /* FAQ ITEM */
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 8px;
+    background: var(--dark2);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+
+  .faq-item:hover {
+    border-color: rgba(56,182,255,0.25);
+  }
+
+  .faq-item.open {
+    border-color: rgba(56,182,255,0.35);
+  }
+
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    transition: color 0.2s;
+  }
+
+  .faq-q:hover { color: var(--blue); }
+
+  .faq-item.open .faq-q { color: var(--blue); }
+
+  .faq-icon {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    transition: all 0.2s ease;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .faq-item.open .faq-icon {
+    border-color: var(--blue);
+    color: var(--blue);
+    transform: rotate(45deg);
+  }
+
+  .faq-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .faq-item.open .faq-body {
+    display: block;
+  }
+
+  .faq-body p {
+    font-size: 14px;
+    color: #b8b8b8;
+    line-height: 1.75;
+    margin-top: 16px;
+  }
+
+  .faq-body p + p { margin-top: 12px; }
+
+  .faq-body strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .data-callout {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: rgba(56,182,255,0.06);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .data-callout p {
+    margin-top: 0;
+    font-size: 13px;
+    color: #a8d8f0;
+  }
+
+  .data-callout strong { color: var(--blue); }
+
+  .pink-callout {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: rgba(255,102,196,0.06);
+    border-left: 3px solid var(--pink);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .pink-callout p {
+    margin-top: 0;
+    font-size: 13px;
+    color: #f0a8d8;
+  }
+
+  .pink-callout strong { color: var(--pink); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    background: var(--dark2);
+    padding: 32px 40px;
+    text-align: center;
+  }
+
+  .footer-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .footer-title {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  .footer-bar {
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--pink));
+    margin: 0 auto 16px;
+    border-radius: 2px;
+  }
+
+  .footer-sources {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    header, .stat-bar, main, footer { padding-left: 20px; padding-right: 20px; }
+    .stat-bar-inner { grid-template-columns: 1fr; gap: 16px; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); padding: 0 0 16px; }
+    .stat-item:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Oak Park Housing Reform</div>
+    <h1>Common Questions.<br><span>Honest Answers.</span></h1>
+    <p class="header-sub">Housing policy debates tend to produce the same objections. Here's what the evidence actually shows — using Oak Park's own independently verified data.</p>
+    <div class="header-meta">
+      <span class="badge badge-blue">Data: IHDA & Metropolitan Mayors Caucus</span>
+      <span class="badge badge-pink">Village of Oak Park</span>
+    </div>
+  </div>
+</header>
+
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <div class="stat-num blue">+1,350</div>
+      <div class="stat-label">Affordable units gained<br>2013–2023 (IHDA)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num pink">50</div>
+      <div class="stat-label">Designated affordable units<br>built in same period</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num white">1,751</div>
+      <div class="stat-label">Market-rate units built<br>2012–2023</div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- CATEGORY 1 -->
+  <div class="category">
+    <div class="category-header">
+      <span class="category-num">01</span>
+      <span class="category-title">Supply & Affordability</span>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">
+        <span>"We built 1,750 units and rents went up — proof that supply doesn't work."</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body">
+        <p>This argument measures the wrong variable. The question isn't whether new construction rents rose — new units almost always command a premium. The question is what happened to the broader affordability picture across all housing in the community.</p>
+        <p>In Oak Park, the answer is clear: IHDA independently measured a <strong>1,350+ unit increase in affordable housing stock</strong> over the same period. That's not a theory — it's documented, independently verified data covering every municipality in Illinois.</p>
+        <div class="data-callout">
+          <p><strong>Oak Park proof point:</strong> 1,751 market-rate units built → affordable stock grew from 3,991 to 5,341 units (IHDA, 2013–2023). You cannot produce a 1,350-unit gain by building 50 designated affordable units. The math is impossible without market-rate filtering.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">
+        <span>"New construction will only rent for $3,000–$4,000/month. That's not affordable."</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body">
+        <p>Correct — and irrelevant. New construction is never affordable on day one. That's not how housing markets work.</p>
+        <p>New premium units absorb high-income renters who would otherwise compete for vintage stock. That relieves pressure on existing affordable units, which is how those units stay affordable. Meanwhile, today's $4,000 unit becomes tomorrow's filtered $1,800 unit — the same way Oak Park's current inventory of vintage affordable apartments got there in the first place.</p>
+        <div class="pink-callout">
+          <p><strong>The mechanism in plain terms:</strong> Every luxury unit built for a high-income renter is one fewer high-income renter competing with a moderate-income renter for existing vintage stock. That competition is what drives rents up in the buildings that are already affordable.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">
+        <span>"The affordable unit gains came from IHO mandates and Housing Authority developments, not market-rate filtering."</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body">
+        <p>The Village's own housing report documents exactly <strong>50 designated affordable units</strong> out of 1,751 built — that number already includes every IHO-mandated unit, every Housing Authority development, every designated affordable unit of any kind.</p>
+        <p>IHDA measured a 1,350+ unit increase in affordable stock over the same period. You cannot explain a 1,350-unit gap with a number that's already inside the 50. This objection doesn't complicate the data — it demonstrates unfamiliarity with it.</p>
+        <div class="data-callout">
+          <p><strong>The arithmetic:</strong> 1,350 unit increase − 50 designated affordable units = 1,300 units explained only by market-rate filtering. The IHO argument was already accounted for before it was made.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">
+        <span>"Demand for Oak Park will always exceed supply — so building more is futile."</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body">
+        <p>This argument inverts its own logic. High, persistent demand with constrained supply is the textbook condition that drives prices up and pushes lower-income residents out. "Demand will always exceed supply" is an argument for building <em>more</em>, not less.</p>
+        <p>The policy question isn't whether Oak Park can satisfy infinite demand. It's whether the regulatory framework allows the community to produce as much housing as the physical context allows — or whether artificial constraints are accelerating the displacement of the people Oak Park says it wants to retain.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CATEGORY 2 -->
+  <div class="category">
+    <div class="category-header">
+      <span class="category-num">02</span>
+      <span class="category-title">Missing Middle & Housing Diversity</span>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">
+        <span>"Oak Park already has incredible housing diversity. The 'missing middle' framing is overblown."</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body">
+        <p>Diversity of unit type isn't the same as accessibility or affordability. A community can have a wide range of housing — apartments, condos, single-family homes — and still have a regulatory environment that suppresses supply and excludes people from accessing any of it.</p>
+        <p>The missing middle argument isn't about what currently exists. It's about what the zoning code <em>permits to be built</em> — and who gets to make that choice.</p>
+        <div class="pink-callout">
+          <p>Note: One common version of this objection actually concedes the point — "one could say they want <em>more</em> missing middle." That's exactly what the reform produces. Splitting a semantic hair while agreeing with the policy direction isn't a counterargument.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">
+        <span>"There are condos under $200K on the MLS right now — so affordability isn't a problem."</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body">
+        <p>Pointing to a thin slice of inventory as evidence the market works is the wrong frame. A handful of units at a given price point tells you about the tail of the distribution, not about whether supply is adequate to meet demand at that price point.</p>
+        <p>In Oak Park, when those units go under contract quickly — as they consistently do — that's evidence of <em>excess demand</em> at that price level, not evidence of a healthy market. Scarcity at a price point is not the same as access at that price point.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CATEGORY 3 -->
+  <div class="category">
+    <div class="category-header">
+      <span class="category-num">03</span>
+      <span class="category-title">Neighborhood Character & Teardowns</span>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">
+        <span>"Upzoning will cause teardowns and destroy neighborhood character."</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body">
+        <p>Land value appreciation is a real effect of upzoning and deserves a direct policy response — not dismissal. The answer is thoughtful design standards, anti-demolition provisions, and ensuring density allowances are calibrated so that teardowns require genuine development intent rather than pure land speculation.</p>
+        <p>But "this could be misused" is not the same as "this is bad policy." It's an argument for designing the reform carefully, not abandoning it.</p>
+        <div class="data-callout">
+          <p><strong>The framing to challenge:</strong> The people who moved to their blocks for "existing character" got to make that choice. The policy question is whether future residents — the next generation of Oak Parkers — deserve that same opportunity, or whether the regulatory framework exists primarily to protect the investment value of those already inside the market.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">
+        <span>"Residents moved here for the character of their blocks. Nobody wants to see homes torn down for multi-unit buildings."</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body">
+        <p>Character preservation is a legitimate value. It becomes a structural problem when it's the primary mechanism used to restrict who can afford to live in a community.</p>
+        <p>Oak Park's stated values include equity, inclusion, and affordability. A housing policy built around protecting the preferences of current long-term homeowners — at the direct expense of housing access for everyone else — is a values conflict, not just a planning tradeoff. Shape Oak Park's own engagement process skewed 72% homeowners with 39% having 15+ years of residence. That's not a representative cross-section of Oak Park's full community.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">
+        <span>"Oak Park could become like Hinsdale — razing modest homes for expensive multi-unit buildings."</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body">
+        <p>Hinsdale's median home value is roughly triple Oak Park's. It is one of the most economically exclusive suburbs in the Chicago region — a community that has preserved its "character" precisely by pricing out anyone who isn't wealthy.</p>
+        <p>A reform designed to increase housing supply and affordability is the opposite of Hinsdale's model. Using Hinsdale as a cautionary tale about density is a comparison that doesn't survive scrutiny.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CATEGORY 4 -->
+  <div class="category">
+    <div class="category-header">
+      <span class="category-num">04</span>
+      <span class="category-title">Community Support & Process</span>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">
+        <span>"The vast majority of residents oppose this. The board is ignoring its constituents."</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body">
+        <p>This claim requires scrutiny of <em>which</em> residents were surveyed and how. Shape Oak Park's own engagement process skewed 72% homeowners, with 39% having 15 or more years of residence. That's the most tenure-stable, property-owning segment of the population — the constituency most likely to oppose density and most financially interested in constrained supply.</p>
+        <p>Renters, younger residents, and people who have been priced out of Oak Park entirely are systematically underrepresented in that kind of process. "Constituents" includes them too.</p>
+        <div class="pink-callout">
+          <p><strong>Worth noting:</strong> Those 1,350 new affordable units measured by IHDA are currently housing people — Oak Park residents. They are constituents with an interest in the policy outcome too.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">
+        <span>"Oak Park is nearly 100% built out. There's simply no room for significant new housing."</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-body">
+        <p>"Built out" is doing a lot of policy work here. It generally means the existing low-density zoning has been fully utilized — not that the physical land is exhausted. A built-out community under low-density zoning has significant capacity under moderate-density zoning. That's the whole point of the reform.</p>
+        <p>The relevant question isn't whether there are empty fields left. It's whether the regulatory framework permits the existing land to be used more efficiently — including vacant lots, underutilized parcels, and properties that could accommodate additional units without demolition.</p>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-name">Cory J. Wesley</div>
+    <div class="footer-title">Oak Park Village Trustee &nbsp;·&nbsp; corywesley.com</div>
+    <div class="footer-bar"></div>
+    <div class="footer-sources">
+      Data sources: IHDA — Illinois Housing Development Authority &nbsp;|&nbsp; Oak Park's Strategic Vision for Housing (Metropolitan Mayors Caucus) &nbsp;|&nbsp; Village of Oak Park Housing Report<br>
+      Data alignment and analysis by Cory J. Wesley. IHDA measures affordability consistently across all Illinois municipalities.
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggle(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
